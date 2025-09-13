@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sistema de Gestión de Reportes de Limpieza Pública - Design System */
+
+@layer base {
+  :root {
+    /* Core Government Colors */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Government Blue Primary */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
+
+    /* Clean Green Secondary */
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 142 76% 26%;
+
+    /* System Colors */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 215 25% 27%;
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 214 84% 56%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 84% 56%), hsl(214 84% 46%));
+    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 26%));
+    --gradient-hero: linear-gradient(135deg, hsl(214 84% 56%) 0%, hsl(142 76% 36%) 100%);
+
+    /* Shadows */
+    --shadow-primary: 0 10px 30px -10px hsl(214 84% 56% / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(215 25% 27% / 0.1);
+    
+    /* Sidebar */
+    --sidebar-background: 215 27% 33%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 214 84% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 27% 23%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 27% 23%;
+    --sidebar-ring: 214 84% 56%;
+  }
+
+  .dark {
+    --background: 215 27% 33%;
+    --foreground: 0 0% 100%;
+
+    --card: 215 27% 33%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 215 27% 33%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 27% 23%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 215 27% 23%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status Colors Dark */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 27% 23%;
+    --input: 215 27% 23%;
+    --ring: 214 84% 56%;
+    
+    --sidebar-background: 215 27% 17%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 214 84% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 27% 27%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 27% 27%;
+    --sidebar-ring: 214 84% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
