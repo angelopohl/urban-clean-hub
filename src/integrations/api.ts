@@ -34,23 +34,36 @@ export async function listReportes(): Promise<BackendReporte[]> {
 export async function createReporte(input: {
   descripcion: string;
   tipoProblema: BackendTipo;
+  photos: File[];  // Asegúrate de enviar las fotos aquí
 }) {
   assertApiBase();
+
+  const formData = new FormData();
+  formData.append('descripcion', input.descripcion);
+  formData.append('tipoProblema', input.tipoProblema);
+  
+  // Adjuntar todas las fotos
+  input.photos.forEach((photo) => {
+    formData.append('photos', photo);
+  });
+
   const res = await fetch(`${API_BASE}/reporte`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(input),
+    body: formData,  // Enviar como FormData
   });
+
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`Error API (${res.status}): ${text}`);
   }
+
   const data = (await res.json()) as MessageResponse<{
     idReporte: number;
     descripcion: string;
     tipoProblema: BackendTipo;
     estado: BackendEstado;
   }>;
+
   if (!data.objecto) throw new Error(data.mensaje || 'Respuesta sin datos');
   return data.objecto;
 }

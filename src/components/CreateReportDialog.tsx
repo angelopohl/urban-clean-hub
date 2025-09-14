@@ -33,13 +33,11 @@ const CreateReportDialog: React.FC<CreateReportDialogProps> = ({ open, onOpenCha
   const [formData, setFormData] = useState({
   type: '' as 'residuos_solidos' | 'maleza' | 'barrido' | '',
   description: '',
-  location: {
-    lat: 0,
-    lng: 0,
-    address: ''
-  },
-  photos: [] as string[]
+  location: { lat: 0, lng: 0, address: '' },
+  photos: [] as File[],  // Cambiar a solo File[] (no string | File)
 });
+
+
 
   const reportTypes = [
   { value: 'residuos_solidos', label: 'Residuos Sólidos', icon: Trash2, description: 'Basura acumulada, bolsas rotas' },
@@ -78,19 +76,22 @@ const CreateReportDialog: React.FC<CreateReportDialogProps> = ({ open, onOpenCha
     }
   };
 
-  const handlePhotoUpload = () => {
-    // Simular subida de foto
-    const mockPhotoUrl = `/api/placeholder/400/300?text=Foto+${Date.now()}`;
+ const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  if (e.target.files) {
+    const uploadedFiles = Array.from(e.target.files);  // Obtener los archivos subidos
     setFormData(prev => ({
       ...prev,
-      photos: [...prev.photos, mockPhotoUrl]
+      photos: [...prev.photos, ...uploadedFiles]  // Solo agregar archivos
     }));
-    
-    toast({
-      title: "Foto agregada",
-      description: "La foto se ha agregado al reporte exitosamente.",
-    });
-  };
+  }
+  toast({
+    title: "Foto agregada",
+    description: "La foto se ha agregado al reporte exitosamente.",
+  });
+};
+
+
+
 
   const handleRemovePhoto = (index: number) => {
     setFormData(prev => ({
@@ -108,35 +109,32 @@ const CreateReportDialog: React.FC<CreateReportDialogProps> = ({ open, onOpenCha
       description: "Por favor completa todos los campos obligatorios.",
       variant: "destructive"
     });
-    // ❌ quitar esto: onCreated?.();
     return;
   }
 
   setIsLoading(true);
   try {
-    // Envío real al backend
+    // Enviar el reporte con fotos usando FormData
     await createReporte({
-      descripcion: formData.description,
-      tipoProblema: toBackendTipo(formData.type),
-    });
+  descripcion: formData.description,
+  tipoProblema: toBackendTipo(formData.type),
+  photos: formData.photos,  // Aquí `photos` es de tipo File[]
+});
+
 
     toast({
       title: "Reporte enviado",
       description: "Tu reporte ha sido enviado exitosamente.",
     });
 
-    // Limpiar formulario
     setFormData({
-      type: '' as 'residuos_solidos' | 'maleza' | 'barrido' | '',
+      type: '',
       description: '',
       location: { lat: 0, lng: 0, address: '' },
       photos: []
     });
 
-    // 1) Cierra el modal
     onOpenChange(false);
-
-    // 2) Avisa al padre para recargar (ahora sí)
     onCreated?.();
 
   } catch (err: unknown) {
@@ -153,6 +151,7 @@ const CreateReportDialog: React.FC<CreateReportDialogProps> = ({ open, onOpenCha
     setIsLoading(false);
   }
 };
+
 
 
 
@@ -246,38 +245,36 @@ onClick={() =>
           <div className="space-y-3">
             <Label>Fotos del Problema</Label>
             <div className="space-y-3">
-              <Button
-                type="button"
-                onClick={handlePhotoUpload}
-                variant="outline"
-                className="w-full"
-              >
-                <Camera className="mr-2 h-4 w-4" />
-                Agregar Foto
-              </Button>
+              <input type="file"
+              accept="image/*"
+              onChange={handlePhotoUpload}  // Asegúrate de usar 'onChange' 
+              className="w-full"
+              />
+
               
               {formData.photos.length > 0 && (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {formData.photos.map((photo, index) => (
-                    <div key={index} className="relative">
-                      <img
-                        src={photo}
-                        alt={`Foto ${index + 1}`}
-                        className="w-full h-24 object-cover rounded-md"
-                      />
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="destructive"
-                        onClick={() => handleRemovePhoto(index)}
-                        className="absolute top-1 right-1 h-6 w-6 p-0"
-                      >
-                        ×
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
+  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+    {formData.photos.map((photo, index) => (
+      <div key={index} className="relative">
+        <img
+          src={photo instanceof File ? URL.createObjectURL(photo) : photo}  // Convertir File a URL
+          alt={`Foto ${index + 1}`}
+          className="w-full h-24 object-cover rounded-md"
+        />
+        <Button
+          type="button"
+          size="sm"
+          variant="destructive"
+          onClick={() => handleRemovePhoto(index)}
+          className="absolute top-1 right-1 h-6 w-6 p-0"
+        >
+          ×
+        </Button>
+      </div>
+    ))}
+  </div>
+)}
+
             </div>
           </div>
 
